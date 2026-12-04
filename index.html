@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Evently — Planifica. Organiza. Celebra. Plataforma digital para administrar presupuestos, calcular costos y gestionar pendientes de tus eventos sociales."
+    />
+    <title>Evently — Planifica. Organiza. Celebra.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <!-- ===================================================================
+         Navegación Principal
+         =================================================================== -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-bar">
+        <a href="#inicio" class="brand" aria-label="Evently Inicio">
+          <svg
+            class="brand__mark"
+            viewBox="0 0 36 36"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Evently</span>
+            <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
+          <ul class="nav-links">
+            <li><a href="#el-problema">El problema</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li>
+              <a href="registros.html">
+                Registros
+                <span class="nav-badge" data-records-badge hidden>0</span>
+              </a>
+            </li>
+          </ul>
+          <a href="#nuestra-solucion" class="btn btn--primary btn--sm">Comenzar a organizar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- =================================================================
+           Sección 1: Hero
+           ================================================================= -->
+      <section class="hero" id="inicio">
+        <div class="container hero__grid">
+          <div class="hero__content" data-reveal>
+            <span class="eyebrow">Planifica · Organiza · Celebra</span>
+            <h1 class="hero__title">
+              Organiza momentos, <em>no complicaciones</em>
+            </h1>
+            <p class="hero__subtitle">
+              Centraliza el presupuesto, el cálculo de costos y cada pendiente de tus cumpleaños,
+              graduaciones, aniversarios o celebraciones mediante tres herramientas interactivas
+              independientes.
+            </p>
+            <div class="hero__actions">
+              <a href="#nuestra-solucion" class="btn btn--primary">
+                Comenzar a organizar
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="registros.html" class="btn btn--outline">Ver panel de registros</a>
+            </div>
+
+            <div class="hero__pillars">
+              <a href="snippets/budget-planner.html" class="hero__pillar">
+                <span class="hero__pillar-num">01</span>
+                <span class="hero__pillar-label">Budget Planner →</span>
+              </a>
+              <a href="snippets/event-calculator.html" class="hero__pillar">
+                <span class="hero__pillar-num">02</span>
+                <span class="hero__pillar-label">Event Calculator →</span>
+              </a>
+              <a href="snippets/task-manager.html" class="hero__pillar">
+                <span class="hero__pillar-num">03</span>
+                <span class="hero__pillar-label">Task Manager →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__visual" data-reveal>
+            <div class="hero__frame">
+              <img
+                src="assets/images/hero-event.jpg"
+                alt="Mesa de celebración minimalista con mantelería marfil, vajilla beige y velas terracota"
+                class="hero__image"
+              />
+            </div>
+            <div class="hero__caption-card">
+              <span class="hero__caption-tag">Todo en un solo lugar</span>
+              <p class="hero__caption-text">
+                Explora cada herramienta por separado y consulta tus avances en tiempo real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Sección 2: El problema
+           ================================================================= -->
+      <section class="section section--beige" id="el-problema">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="eyebrow">El problema</span>
+            <h2 class="section-title">¿Por qué organizar un evento suele salirse de control?</h2>
+            <p class="section-lead">
+              Cuando proveedores, cotizaciones, listas de invitados y pagos viven en notas sueltas y
+              conversaciones dispersas, planificar deja de disfrutarse.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card" data-reveal>
+              <span class="problem-card__num">01</span>
+              <h3 class="problem-card__title">Gastos descontrolados</h3>
+              <p class="problem-card__text">
+                Sin un seguimiento claro en tiempo real, los pequeños anticipos y extras superan el
+                presupuesto inicial antes del día del evento.
+              </p>
+            </article>
+
+            <article class="problem-card" data-reveal>
+              <span class="problem-card__num">02</span>
+              <h3 class="problem-card__title">Pendientes olvidados</h3>
+              <p class="problem-card__text">
+                Fechas límite de proveedores, confirmaciones y entregas importantes se pierden entre
+                mensajes y recordatorios dispersos.
+              </p>
+            </article>
+
+            <article class="problem-card" data-reveal>
+              <span class="problem-card__num">03</span>
+              <h3 class="problem-card__title">Falta de organización</h3>
+              <p class="problem-card__text">
+                La información repartida en hojas de cálculo, notas y chats dificulta saber qué ya
+                está resuelto y qué requiere atención inmediata.
+              </p>
+            </article>
+
+            <article class="problem-card" data-reveal>
+              <span class="problem-card__num">04</span>
+              <h3 class="problem-card__title">Dificultad para calcular costos</h3>
+              <p class="problem-card__text">
+                Estimar cuánto cambia el total al sumar invitados, modificar el menú o elegir un
+                nuevo lugar se vuelve lento y propenso a errores.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Sección 3: Nuestra solución (Acceso a los 3 Snippets independientes)
+           ================================================================= -->
+      <section class="section" id="nuestra-solucion">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="eyebrow">Nuestra solución</span>
+            <h2 class="section-title">Tres herramientas diseñadas para simplificar tu evento</h2>
+            <p class="section-lead">
+              Cada módulo cuenta con su propio espacio interactivo con cálculos al instante y
+              guardado automático para que puedas consultar todo tu progreso cuando lo necesites.
+            </p>
+          </div>
+
+          <div class="solution-layout">
+            <div class="solution-visual" data-reveal>
+              <div class="solution-photo">
+                <img
+                  src="assets/images/editorial-details.jpg"
+                  alt="Detalles editoriales de planificación de eventos con papelería marfil y sello terracota"
+                />
+              </div>
+              <blockquote class="solution-quote">
+                “Planifica con calma, ajusta en segundos y disfruta cada momento de tu celebración.”
+              </blockquote>
+            </div>
+
+            <div class="solution-cards">
+              <article class="solution-card" data-reveal>
+                <div>
+                  <span class="solution-card__eyebrow">Módulo 01</span>
+                  <h3 class="solution-card__title">Budget Planner</h3>
+                  <p class="solution-card__text">
+                    Administra tu presupuesto en tiempo real: registra gastos por categoría, conoce
+                    tu saldo disponible y guarda el resumen financiero.
+                  </p>
+                </div>
+                <div class="solution-card__footer">
+                  <a href="snippets/budget-planner.html" class="solution-card__link">
+                    Más información
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="solution-card__count" data-snippet-count="budget">0 registros</span>
+                </div>
+              </article>
+
+              <article class="solution-card" data-reveal>
+                <div>
+                  <span class="solution-card__eyebrow">Módulo 02</span>
+                  <h3 class="solution-card__title">Event Calculator</h3>
+                  <p class="solution-card__text">
+                    Calcula los costos estimados combinando número de invitados, comida por persona,
+                    decoración y lugar, y guarda cada escenario.
+                  </p>
+                </div>
+                <div class="solution-card__footer">
+                  <a href="snippets/event-calculator.html" class="solution-card__link">
+                    Más información
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="solution-card__count" data-snippet-count="calculator">0 registros</span>
+                </div>
+              </article>
+
+              <article class="solution-card" data-reveal>
+                <div>
+                  <span class="solution-card__eyebrow">Módulo 03</span>
+                  <h3 class="solution-card__title">Task Manager</h3>
+                  <p class="solution-card__text">
+                    Organiza tus actividades con fecha límite, marca tareas como completadas y
+                    registra tu porcentaje de avance.
+                  </p>
+                </div>
+                <div class="solution-card__footer">
+                  <a href="snippets/task-manager.html" class="solution-card__link">
+                    Más información
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <span class="solution-card__count" data-snippet-count="tasks">0 registros</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Acceso rápido al Panel de Registros -->
+          <div class="records-banner" data-reveal>
+            <div>
+              <h3 class="records-banner__title">Panel de Registros y Evidencias</h3>
+              <p class="records-banner__text">
+                <strong id="landing-records-total">0 interacciones registradas</strong> en este equipo.
+                Filtra por módulo, revisa el desglose completo o exporta a CSV/Excel.
+              </p>
+            </div>
+            <a href="registros.html" class="btn btn--primary">
+              Abrir Panel de Registros →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Sección 4: Cómo funciona
+           ================================================================= -->
+      <section class="section section--soft" id="como-funciona">
+        <div class="container">
+          <div class="section-header section-header--center" data-reveal>
+            <span class="eyebrow">Cómo funciona</span>
+            <h2 class="section-title">Cuatro pasos para organizar tu próximo evento</h2>
+            <p class="section-lead">
+              Un flujo sencillo diseñado para utilizar cada herramienta de manera independiente y
+              conservar todos tus resultados registrados.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card" data-reveal>
+              <span class="step-card__badge">1</span>
+              <h3 class="step-card__title">Crea tu evento</h3>
+              <p class="step-card__text">
+                Escribe opcionalmente el nombre y tipo de tu celebración; Evently asigna un ID de
+                sesión automático.
+              </p>
+            </article>
+
+            <article class="step-card" data-reveal>
+              <span class="step-card__badge">2</span>
+              <h3 class="step-card__title">Organiza tu presupuesto</h3>
+              <p class="step-card__text">
+                Entra a <strong>Budget Planner</strong>, registra gastos por categoría y guarda tu
+                balance disponible.
+              </p>
+            </article>
+
+            <article class="step-card" data-reveal>
+              <span class="step-card__badge">3</span>
+              <h3 class="step-card__title">Calcula tus costos</h3>
+              <p class="step-card__text">
+                Usa <strong>Event Calculator</strong> para simular invitados, comida, decoración y
+                lugar en segundos.
+              </p>
+            </article>
+
+            <article class="step-card" data-reveal>
+              <span class="step-card__badge">4</span>
+              <h3 class="step-card__title">Administra tus pendientes</h3>
+              <p class="step-card__text">
+                Gestiona tus tareas en <strong>Task Manager</strong> y consulta todos los registros
+                desde el Panel.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Sección 5: Call to Action Final
+           ================================================================= -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-card" data-reveal>
+            <div class="cta-card__inner">
+              <span class="eyebrow">Evently · Planifica. Organiza. Celebra.</span>
+              <h2 class="cta-card__title">Tu próximo evento comienza aquí</h2>
+              <p class="cta-card__text">
+                Inicia en cualquiera de nuestras herramientas interactivas y lleva un registro
+                claro de cada decisión de tu celebración.
+              </p>
+              <a href="snippets/budget-planner.html" class="btn btn--terracotta">
+                Crear mi evento
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         Footer
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <a href="#inicio" class="brand">
+            <svg
+              class="brand__mark"
+              viewBox="0 0 36 36"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">Evently</span>
+              <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+            </span>
+          </a>
+
+          <ul class="footer-links">
+            <li><a href="snippets/budget-planner.html">Budget Planner</a></li>
+            <li><a href="snippets/event-calculator.html">Event Calculator</a></li>
+            <li><a href="snippets/task-manager.html">Task Manager</a></li>
+            <li><a href="registros.html">Panel de Registros</a></li>
+            <li><a href="tests/test-plan.html">Plan de Pruebas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Prototipo IUP · Evently v1.1 (3 Snippets Independientes)</span>
+          <span>HTML · CSS · JavaScript Modular · Registro local + Exportación CSV/JSON</span>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/recordsService.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
