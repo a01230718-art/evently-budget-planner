@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Evently — Snippet 1: Budget Planner. Administra el presupuesto de tu evento y registra tus simulaciones."
+    />
+    <title>Budget Planner — Evently</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body data-snippet="budget">
+    <!-- Navegación compartida -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-bar">
+        <a href="../index.html" class="brand" aria-label="Volver a Evently Inicio">
+          <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+            <path d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z" fill="currentColor" />
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Evently</span>
+            <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+          </span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Navegación de snippets">
+          <ul class="nav-links">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="./budget-planner.html" class="is-current" aria-current="page">Budget Planner</a></li>
+            <li><a href="./event-calculator.html">Event Calculator</a></li>
+            <li><a href="./task-manager.html">Task Manager</a></li>
+          </ul>
+          <a href="../registros.html" class="btn btn--outline btn--sm">
+            Ver registros
+            <span class="nav-badge" data-records-badge hidden>0</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <a href="../index.html">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span>Snippet 01 · Budget Planner</span>
+          </nav>
+
+          <div class="page-hero__row">
+            <div>
+              <span class="eyebrow">Snippet 01 · Responsable: Integrante 1</span>
+              <h1 class="page-hero__title">Budget Planner</h1>
+              <p class="page-hero__lead">
+                Define tu presupuesto disponible, registra gastos por categoría y guarda el resumen
+                para consultar el historial de interacciones.
+              </p>
+            </div>
+            <div class="page-hero__tools">
+              <button type="button" class="btn btn--outline btn--sm" id="btn-snippet-demo">
+                Cargar ejemplo PRD
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-snippet-reset">
+                Limpiar módulo
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <!-- Contexto opcional del evento + ID de sesión automático -->
+        <div class="session-bar">
+          <div class="session-bar__grid">
+            <div class="field-group">
+              <label class="field-label" for="snippet-event-name">Nombre del evento (opcional)</label>
+              <input
+                type="text"
+                id="snippet-event-name"
+                class="field-input"
+                placeholder="Ej. Cumpleaños de Sofía, Graduación 2026..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="snippet-event-type">Tipo de evento (opcional)</label>
+              <select id="snippet-event-type" class="field-select">
+                <option value="Cumpleaños">Cumpleaños</option>
+                <option value="Graduación">Graduación</option>
+                <option value="Reunión">Reunión</option>
+                <option value="Aniversario">Aniversario</option>
+                <option value="Celebración">Celebración</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="session-meta">
+              <span class="field-label">Sesión automática</span>
+              <div class="session-meta__row">
+                <span class="session-pill" id="snippet-session-id">SES-000000</span>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-new-session">
+                  Nueva sesión
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Módulo Budget Planner -->
+        <section class="module-card" id="modulo-budget" aria-labelledby="budget-heading">
+          <div class="module-card__header">
+            <div>
+              <span class="module-card__tag">Administración financiera</span>
+              <h2 class="module-card__title" id="budget-heading">Control de presupuesto</h2>
+              <p class="module-card__subtitle">
+                Los cálculos de gastado, disponible, pagos y distribución por categoría se actualizan automáticamente.
+              </p>
+            </div>
+            <span class="module-card__owner">Responsable: Integrante 1</span>
+          </div>
+
+          <!-- Escenarios rápidos del Plan de Pruebas (PRD §13) -->
+          <div class="scenario-bar" aria-label="Escenarios del plan de pruebas PRD">
+            <span class="scenario-bar__label">Escenarios rápidos (Plan de pruebas PRD)</span>
+            <div class="scenario-bar__actions">
+              <button type="button" class="scenario-btn" data-bp-scenario="suficiente">
+                <span class="scenario-btn__dot scenario-btn__dot--ok" aria-hidden="true"></span>
+                Prueba 1 · Suficiente (60%)
+              </button>
+              <button type="button" class="scenario-btn" data-bp-scenario="agotado">
+                <span class="scenario-btn__dot scenario-btn__dot--warn" aria-hidden="true"></span>
+                Prueba 2 · Agotado (100%)
+              </button>
+              <button type="button" class="scenario-btn" data-bp-scenario="excedido">
+                <span class="scenario-btn__dot scenario-btn__dot--danger" aria-hidden="true"></span>
+                Prueba 3 · Excedido (130%)
+              </button>
+            </div>
+          </div>
+
+          <div class="module-grid">
+            <div>
+              <div class="panel-box">
+                <h3 class="panel-box__title">1. Presupuesto inicial</h3>
+                <div class="field-group">
+                  <label class="field-label" for="bp-total-budget">Presupuesto total (MXN)</label>
+                  <div class="input-wrap">
+                    <span class="input-prefix">$</span>
+                    <input
+                      type="number"
+                      id="bp-total-budget"
+                      class="field-input field-input--prefixed"
+                      min="0"
+                      step="any"
+                      placeholder="Ej. 10000"
+                    />
+                  </div>
+                  <div class="preset-row" id="bp-budget-presets" aria-label="Presupuestos sugeridos">
+                    <button type="button" class="preset-chip" data-budget="5000">$5,000</button>
+                    <button type="button" class="preset-chip" data-budget="10000">$10,000</button>
+                    <button type="button" class="preset-chip" data-budget="25000">$25,000</button>
+                    <button type="button" class="preset-chip" data-budget="50000">$50,000</button>
+                  </div>
+                  <p class="field-error" id="bp-total-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="panel-box">
+                <h3 class="panel-box__title" id="bp-form-title">2. Registrar nuevo gasto</h3>
+                <div class="form-mode-banner" id="bp-edit-banner" hidden>
+                  <span>Editando gasto existente</span>
+                  <button type="button" class="btn btn--ghost btn--sm" id="bp-cancel-edit" style="padding: 0.2rem 0.6rem;">
+                    Cancelar
+                  </button>
+                </div>
+                <form id="bp-expense-form" novalidate>
+                  <div class="field-group">
+                    <label class="field-label" for="bp-category">Categoría del gasto</label>
+                    <select id="bp-category" class="field-select"></select>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="bp-description">Concepto (opcional)</label>
+                    <input
+                      type="text"
+                      id="bp-description"
+                      class="field-input"
+                      placeholder="Ej. Anticipo de catering o decoración"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="field-row" style="margin-top: 1rem;">
+                    <div class="field-group">
+                      <label class="field-label" for="bp-amount">Cantidad gastada (MXN)</label>
+                      <div class="input-wrap">
+                        <span class="input-prefix">$</span>
+                        <input
+                          type="number"
+                          id="bp-amount"
+                          class="field-input field-input--prefixed"
+                          min="0"
+                          step="any"
+                          placeholder="Ej. 2500"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="bp-payment-status">Estado del pago</label>
+                      <select id="bp-payment-status" class="field-select">
+                        <option value="pagado">Pagado</option>
+                        <option value="pendiente">Pendiente</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <p class="field-error" id="bp-form-error" role="alert"></p>
+
+                  <div class="form-actions-row">
+                    <button type="submit" class="btn btn--terracotta" id="bp-submit-btn">
+                      Agregar gasto
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div>
+              <div class="stats-grid">
+                <div class="stat-card">
+                  <span class="stat-card__label">Presupuesto total</span>
+                  <span class="stat-card__value" id="bp-stat-total">$0.00</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__label">Total gastado</span>
+                  <span class="stat-card__value" id="bp-stat-spent">$0.00</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-card__label" id="bp-stat-available-label">Disponible</span>
+                  <span class="stat-card__value" id="bp-stat-available">$0.00</span>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <div class="progress-card__top">
+                  <div>
+                    <span class="stat-card__label" style="margin-bottom: 0.15rem;">Porcentaje utilizado</span>
+                    <span class="progress-card__pct" id="bp-stat-percentage">0%</span>
+                  </div>
+                  <span class="status-badge" id="bp-status-badge" data-status="neutral">
+                    Sin presupuesto definido
+                  </span>
+                </div>
+                <div
+                  class="progress-track"
+                  id="bp-progress-bar"
+                  role="progressbar"
+                  aria-label="Porcentaje del presupuesto utilizado"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <div class="progress-fill" id="bp-progress-fill"></div>
+                </div>
+                <p class="progress-card__desc" id="bp-status-description"></p>
+
+                <div class="sub-metrics-grid">
+                  <div class="sub-metric">
+                    <span class="sub-metric__label">Liquidado (pagado)</span>
+                    <span class="sub-metric__value sub-metric__value--paid" id="bp-stat-paid">$0.00</span>
+                  </div>
+                  <div class="sub-metric">
+                    <span class="sub-metric__label">Pendiente por pagar</span>
+                    <span class="sub-metric__value sub-metric__value--pending" id="bp-stat-pending">$0.00</span>
+                  </div>
+                  <div class="sub-metric">
+                    <span class="sub-metric__label">Categoría principal</span>
+                    <span class="sub-metric__value" id="bp-stat-top-category">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diagnóstico financiero inteligente -->
+              <div class="insight-card" id="bp-insight-card" data-tone="neutral" aria-live="polite">
+                <span class="insight-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4m0 4h.01" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <strong class="insight-card__title" id="bp-insight-title">Listo para planificar</strong>
+                  <p class="insight-card__text" id="bp-insight-text">
+                    Define tu presupuesto inicial y agrega gastos para obtener un diagnóstico en tiempo real.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Gráfica de distribución por categoría -->
+              <div class="chart-card" id="bp-category-breakdown" hidden></div>
+
+              <!-- Listado de gastos con filtros y ordenamiento -->
+              <div class="panel-box">
+                <div class="list-header" style="flex-wrap: wrap;">
+                  <span class="sub-label" style="margin: 0;" id="bp-expenses-count">0 gastos registrados</span>
+                  <div class="list-header__actions">
+                    <button type="button" class="btn btn--ghost btn--sm" id="bp-copy-summary" hidden>
+                      Copiar resumen
+                    </button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="bp-clear-expenses" hidden>
+                      Vaciar gastos
+                    </button>
+                  </div>
+                </div>
+
+                <div class="expenses-toolbar" id="bp-expenses-toolbar" hidden>
+                  <select id="bp-filter-category" class="field-select" aria-label="Filtrar por categoría">
+                    <option value="all">Todas las categorías</option>
+                  </select>
+                  <select id="bp-filter-status" class="field-select" aria-label="Filtrar por estado de pago">
+                    <option value="all">Todos los estados</option>
+                    <option value="pagado">Solo pagados</option>
+                    <option value="pendiente">Solo pendientes</option>
+                  </select>
+                  <select id="bp-sort-order" class="field-select" aria-label="Ordenar gastos">
+                    <option value="recent">Más recientes</option>
+                    <option value="amount-desc">Mayor monto</option>
+                    <option value="amount-asc">Menor monto</option>
+                  </select>
+                </div>
+
+                <ul class="item-list" id="bp-expenses-list"></ul>
+                <p class="copy-feedback" id="bp-copy-feedback" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Guardar interacción en el registro local -->
+        <div class="save-callout">
+          <div>
+            <h2 class="save-callout__title">¿Listo para registrar este presupuesto?</h2>
+            <p class="save-callout__text">
+              Guarda una captura con tu sesión actual y los resultados calculados para consultarlos
+              o exportarlos después desde el Panel de Registros.
+            </p>
+            <p class="save-feedback" id="snippet-save-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="save-callout__actions">
+            <button type="button" class="btn btn--primary" id="btn-save-record">
+              Guardar registro
+            </button>
+            <a href="../registros.html" class="btn btn--outline">
+              Ir al Panel de Registros →
+            </a>
+          </div>
+        </div>
+
+        <!-- Historial reciente de este snippet -->
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="list-header">
+            <h2 class="sub-label" id="history-heading" style="margin: 0;">Últimos registros de Budget Planner</h2>
+            <span class="field-hint" id="snippet-history-count">0 registros guardados</span>
+          </div>
+          <ul class="item-list" id="snippet-history-list"></ul>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <a href="../index.html" class="brand">
+            <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.5" />
+              <path d="M18 8.5C18 13.8 14.2 17.6 9 18C14.2 18.4 18 22.2 18 27.5C18 22.2 21.8 18.4 27 18C21.8 17.6 18 13.8 18 8.5Z" fill="currentColor" />
+            </svg>
+            <span class="brand__text">
+              <span class="brand__name">Evently</span>
+              <span class="brand__slogan">Planifica. Organiza. Celebra.</span>
+            </span>
+          </a>
+          <ul class="footer-links">
+            <li><a href="../index.html">Landing</a></li>
+            <li><a href="./budget-planner.html">Budget Planner</a></li>
+            <li><a href="./event-calculator.html">Event Calculator</a></li>
+            <li><a href="./task-manager.html">Task Manager</a></li>
+            <li><a href="../registros.html">Panel de Registros</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="../js/utils.js"></script>
+    <script defer src="../js/recordsService.js"></script>
+    <script defer src="../js/budgetPlanner.js"></script>
+    <script defer src="../js/app.js"></script>
+    <script defer src="../js/snippetPage.js"></script>
+  </body>
+</html>
