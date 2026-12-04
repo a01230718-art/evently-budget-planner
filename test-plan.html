@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evently — Plan de Pruebas de Snippets y Registros</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f8f5f0;
+        color: #292929;
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1.25rem;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        margin-bottom: 0.25rem;
+      }
+      .summary {
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        background: #e8dfd3;
+        margin: 1rem 0 1.5rem;
+        font-weight: 600;
+      }
+      .summary.pass {
+        background: #ebf1ec;
+        color: #2d5236;
+      }
+      .summary.fail {
+        background: #f8e9e6;
+        color: #8f2d22;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 0.55rem;
+      }
+      li {
+        background: #fff;
+        border: 1px solid rgba(41, 41, 41, 0.1);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .badge {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+      }
+      .badge.pass {
+        background: #ebf1ec;
+        color: #2d5236;
+      }
+      .badge.fail {
+        background: #f8e9e6;
+        color: #8f2d22;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Evently — Verificación del Plan de Pruebas (PRD §8, §13 y Registros)</h1>
+    <p>Pruebas automatizadas independientes para Budget Planner, Event Calculator, Task Manager, validaciones y servicio local de registros.</p>
+    <div id="summary" class="summary">Ejecutando pruebas...</div>
+    <ul id="results"></ul>
+
+    <script src="../js/utils.js"></script>
+    <script src="../js/recordsService.js"></script>
+    <script src="../js/budgetPlanner.js"></script>
+    <script src="../js/eventCalculator.js"></script>
+    <script src="../js/taskManager.js"></script>
+    <script>
+      (function () {
+        const { Utils, RecordsService, BudgetPlanner, EventCalculator, TaskManager } = window.Evently;
+        const cases = [];
+
+        function test(name, fn) {
+          try {
+            fn();
+            cases.push({ name, passed: true, detail: 'OK' });
+          } catch (err) {
+            cases.push({ name, passed: false, detail: err.message });
+          }
+        }
+
+        function assertEqual(actual, expected, msg) {
+          if (actual !== expected) {
+            throw new Error(`${msg || 'Mismatch'}: esperado ${expected}, recibido ${actual}`);
+          }
+        }
+
+        // --- Snippet 1: Budget Planner ---
+        test('Budget Planner — Caso PRD ($10,000 y gastos $6,000 -> $4,000 y 60%)', () => {
+          const r = BudgetPlanner.calcularPresupuesto(10000, [2500, 2000, 1500]);
+          assertEqual(r.gastado, 6000, 'gastado');
+          assertEqual(r.disponible, 4000, 'disponible');
+          assertEqual(r.porcentaje, 60, 'porcentaje');
+          assertEqual(BudgetPlanner.obtenerEstadoPresupuesto(10000, r).code, 'suficiente', 'estado');
+        });
+
+        test('Budget Planner — Prueba 2: Presupuesto agotado (100%, $0 disponible)', () => {
+          const r = BudgetPlanner.calcularPresupuesto(8000, [{ monto: 5000 }, { monto: 3000 }]);
+          assertEqual(r.disponible, 0, 'disponible');
+          assertEqual(r.porcentaje, 100, 'porcentaje');
+          assertEqual(BudgetPlanner.obtenerEstadoPresupuesto(8000, r).code, 'agotado', 'estado');
+        });
+
+        test('Budget Planner — Prueba 3: Gastos superiores al presupuesto (excedido)', () => {
+          const r = BudgetPlanner.calcularPresupuesto(5000, [4000, 2500]);
+          assertEqual(r.gastado, 6500, 'gastado');
+          assertEqual(r.disponible, -1500, 'disponible');
+          assertEqual(r.porcentaje, 130, 'porcentaje');
+          assertEqual(BudgetPlanner.obtenerEstadoPresupuesto(5000, r).code, 'excedido', 'estado');
+        });
+
+        test('Budget Planner — Desglose de pagos (pagado vs. pendiente) y agrupación por categoría', () => {
+          const gastos = [
+            { categoria: 'Lugar y renta', monto: 2500, estado: 'pagado' },
+            { categoria: 'Alimentos y bebidas', monto: 2000, estado: 'pagado' },
+            { categoria: 'Lugar y renta', monto: 1500, estado: 'pendiente' },
+          ];
+          const pagos = BudgetPlanner.calcularDesglosePagos(gastos);
+          assertEqual(pagos.pagado, 4500, 'pagado');
+          assertEqual(pagos.pendiente, 1500, 'pendiente');
+          assertEqual(pagos.cantidadPagados, 2, 'cantidadPagados');
+          assertEqual(pagos.cantidadPendientes, 1, 'cantidadPendientes');
+
+          const agrupado = BudgetPlanner.agruparPorCategoria(gastos);
+          assertEqual(agrupado.length, 2, 'categorías');
+          assertEqual(agrupado[0].categoria, 'Lugar y renta', 'categoría mayor');
+          assertEqual(agrupado[0].monto, 4000, 'monto categoría mayor');
+        });
+
+        test('Budget Planner — Diagnóstico financiero automático por estado', () => {
+          const rExceso = BudgetPlanner.calcularPresupuesto(5000, [6500]);
+          const recExceso = BudgetPlanner.generarRecomendacion(5000, rExceso, [], { pagado: 6500, pendiente: 0 });
+          assertEqual(recExceso.tone, 'danger', 'tono excedido');
+
+          const rOk = BudgetPlanner.calcularPresupuesto(10000, [6000]);
+          const recOk = BudgetPlanner.generarRecomendacion(10000, rOk, [{ categoria: 'Lugar y renta', monto: 6000 }], { pagado: 4500, pendiente: 1500 });
+          assertEqual(recOk.tone, 'success', 'tono suficiente');
+        });
+
+        // --- Snippet 2: Event Calculator ---
+        test('Event Calculator — Prueba 1: 20 invitados -> $9,000', () => {
+          assertEqual(EventCalculator.calcularEvento(20, 200, 3000, 2000), 9000, 'total');
+        });
+
+        test('Event Calculator — Prueba 2 / Caso PRD: 50 invitados -> $15,000', () => {
+          assertEqual(EventCalculator.calcularEvento(50, 200, 3000, 2000), 15000, 'total');
+        });
+
+        test('Event Calculator — Prueba 3: 100 invitados -> $25,000', () => {
+          assertEqual(EventCalculator.calcularEvento(100, 200, 3000, 2000), 25000, 'total');
+        });
+
+        // --- Snippet 3: Task Manager ---
+        test('Task Manager — Caso PRD: 10 tareas y 7 completadas -> 70%', () => {
+          const tareas = Array.from({ length: 10 }, (_, i) => ({ completada: i < 7 }));
+          assertEqual(TaskManager.calcularProgreso(tareas), 70, 'porcentaje');
+        });
+
+        test('Task Manager — Prueba 1: 0 tareas -> 0%', () => {
+          assertEqual(TaskManager.calcularProgreso([]), 0, 'porcentaje');
+        });
+
+        test('Task Manager — Prueba 2: Todas pendientes -> 0%', () => {
+          const tareas = [{ completada: false }, { completada: false }, { completada: false }];
+          assertEqual(TaskManager.calcularProgreso(tareas), 0, 'porcentaje');
+        });
+
+        test('Task Manager — Prueba 3: Todas completadas -> 100%', () => {
+          const tareas = [{ completada: true }, { completada: true }, { completada: true }];
+          assertEqual(TaskManager.calcularProgreso(tareas), 100, 'porcentaje');
+        });
+
+        // --- Validación ---
+        test('Validación — Rechaza campos vacíos obligatorios', () => {
+          assertEqual(Utils.validateNumberInput('', { label: 'Monto', required: true }).valid, false, 'empty');
+        });
+
+        test('Validación — Rechaza valores negativos', () => {
+          assertEqual(Utils.validateNumberInput('-150', { label: 'Presupuesto' }).valid, false, 'negative');
+        });
+
+        test('Validación — Rechaza texto no numérico', () => {
+          assertEqual(Utils.validateNumberInput('abc', { label: 'Invitados' }).valid, false, 'NaN');
+        });
+
+        test('Validación — Rechaza decimales en invitados', () => {
+          assertEqual(Utils.validateNumberInput('12.5', { label: 'Invitados', integerOnly: true }).valid, false, 'decimal');
+        });
+
+        // --- Servicio de Registros (preservando el estado previo del usuario) ---
+        test('RecordsService — Genera sesión automática, guarda, filtra, exporta CSV y limpia', () => {
+          const prevRecords = window.localStorage.getItem('evently_records_v1');
+          const prevSession = window.localStorage.getItem('evently_current_session_v1');
+          try {
+            RecordsService.clearRecords('all');
+            const sid = RecordsService.getSessionId();
+            if (!sid.startsWith('SES-')) throw new Error('Formato de sesión inválido: ' + sid);
+
+            const rec = RecordsService.saveRecord({
+              snippet: 'budget',
+              eventName: 'Prueba Unitaria',
+              eventType: 'Cumpleaños',
+              summaryText: 'Resumen de prueba',
+              data: { total: 10000, gastado: 6000 },
+            });
+
+            assertEqual(RecordsService.getRecords('budget').length, 1, 'count budget');
+            assertEqual(RecordsService.getRecords('calculator').length, 0, 'count calculator');
+            const csv = RecordsService.buildCSV(RecordsService.getRecords());
+            if (!csv.includes('Prueba Unitaria') || !csv.includes(sid)) {
+              throw new Error('CSV no contiene los datos guardados');
+            }
+            RecordsService.deleteRecord(rec.id);
+            assertEqual(RecordsService.getRecords().length, 0, 'count after delete');
+          } finally {
+            if (prevRecords === null) window.localStorage.removeItem('evently_records_v1');
+            else window.localStorage.setItem('evently_records_v1', prevRecords);
+            if (prevSession === null) window.localStorage.removeItem('evently_current_session_v1');
+            else window.localStorage.setItem('evently_current_session_v1', prevSession);
+          }
+        });
+
+        const passed = cases.filter((c) => c.passed).length;
+        const summary = document.getElementById('summary');
+        const list = document.getElementById('results');
+
+        summary.textContent = `${passed} / ${cases.length} pruebas aprobadas`;
+        summary.classList.add(passed === cases.length ? 'pass' : 'fail');
+
+        list.innerHTML = cases
+          .map(
+            (c) => `
+            <li>
+              <span>${c.name}${c.passed ? '' : ` — ${c.detail}`}</span>
+              <span class="badge ${c.passed ? 'pass' : 'fail'}">${c.passed ? 'PASS' : 'FAIL'}</span>
+            </li>
+          `
+          )
+          .join('');
+      })();
+    </script>
+  </body>
+</html>
