@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/styles/:file", "destination": "/:file" },
+    { "source": "/js/:file", "destination": "/:file" },
+    { "source": "/snippets/:file", "destination": "/:file" },
+    { "source": "/assets/images/:file", "destination": "/:file" },
+    { "source": "/tests/:file", "destination": "/:file" }
+  ]
+}
